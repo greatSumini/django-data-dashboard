@@ -1,0 +1,91 @@
+# Python
+*.py[cod]
+*$py.class
+*.so
+__pycache__/
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.manifest
+*.spec
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+/media
+/staticfiles
+.env
+.env.local
+.env.*.local
+
+# Django migrations (선택적으로 주석 처리 가능)
+# **/migrations/**
+# !**/migrations/__init__.py
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.Python
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook (Pandas 작업용)
+.ipynb_checkpoints
+*.ipynb
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Railway
+.railway/
+
+# Supabase
+.supabase/
+
+# Data files (CSV, Excel 등 업로드 파일)
+*.csv
+*.xlsx
+*.xls
+# 단, 샘플/테스트용 데이터는 포함하고 싶다면 아래처럼 예외 추가
+# !sample_data/*.csv
+# !tests/fixtures/*.xlsx
+
+# Backup files
+*.bak
+*.tmp
+
+# OS
+Thumbs.db
+.directory
+
+# Secrets
+*.pem
+*.key
+secrets.json
+credentials.json
