@@ -82,8 +82,9 @@ class TestMainDashboardView:
         assert 'student_data' in response.context
         assert 'research_expense_data' in response.context
 
-        # 데이터 형식 검증
-        employment_data = response.context['employment_data']
+        # 데이터 형식 검증 (JSON 문자열이므로 파싱 필요)
+        import json
+        employment_data = json.loads(response.context['employment_data'])
         assert 'labels' in employment_data
         assert 'data' in employment_data
         assert len(employment_data['labels']) > 0
@@ -127,5 +128,10 @@ class TestMainDashboardView:
 
         assert response.status_code == 200
         assert response.context['has_data'] is True
-        assert len(response.context['employment_data']['labels']) > 0
-        assert len(response.context['publication_data']['labels']) == 0
+
+        # JSON 문자열 파싱
+        import json
+        employment_data = json.loads(response.context['employment_data'])
+        publication_data = json.loads(response.context['publication_data'])
+        assert len(employment_data['labels']) > 0
+        assert len(publication_data['labels']) == 0

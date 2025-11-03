@@ -53,8 +53,9 @@ class TestDashboardIntegration:
         url = reverse('dashboards:main')
         response = client.get(url)
 
-        # 데이터 검증
-        employment_data = response.context['employment_data']
+        # 데이터 검증 (JSON 문자열 파싱 필요)
+        import json
+        employment_data = json.loads(response.context['employment_data'])
         assert '소프트웨어학과' in employment_data['labels']
         assert 88.3 in employment_data['data']
 
@@ -71,9 +72,12 @@ class TestDashboardIntegration:
         url = reverse('dashboards:main')
         response = client.get(url)
 
-        # Chart.js 형식 검증
+        # Chart.js 형식 검증 (JSON 문자열이므로 파싱 필요)
+        import json
         for data_key in ['employment_data', 'publication_data', 'student_data', 'research_expense_data']:
-            chart_data = response.context[data_key]
+            chart_data_str = response.context[data_key]
+            assert isinstance(chart_data_str, str)  # JSON 문자열
+            chart_data = json.loads(chart_data_str)
             assert isinstance(chart_data, dict)
             assert 'labels' in chart_data
             assert 'data' in chart_data

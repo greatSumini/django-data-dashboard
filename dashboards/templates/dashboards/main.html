@@ -12,29 +12,127 @@
     <h1>대학교 핵심 성과 지표 대시보드</h1>
 
     {% if has_data %}
+    <!-- 기본 차트 -->
+    <h2 class="section-title">핵심 지표</h2>
     <div class="charts-grid">
         <!-- 1. 학과별 취업률 (막대 차트) -->
         <div class="chart-card">
-            <h2>학과별 취업률 (%)</h2>
+            <h3>학과별 취업률 (%)</h3>
             <canvas id="employmentChart"></canvas>
         </div>
 
         <!-- 2. 연도별 논문 수 (라인 차트) -->
         <div class="chart-card">
-            <h2>연도별 논문 수</h2>
+            <h3>연도별 논문 수</h3>
             <canvas id="publicationChart"></canvas>
         </div>
 
         <!-- 3. 학과별 재학생 비율 (파이 차트) -->
         <div class="chart-card">
-            <h2>학과별 재학생 비율</h2>
+            <h3>학과별 재학생 비율</h3>
             <canvas id="studentChart"></canvas>
         </div>
 
         <!-- 4. 학과별 연구비 집행액 (막대 차트) -->
         <div class="chart-card">
-            <h2>학과별 연구비 집행액 (백만원)</h2>
+            <h3>학과별 연구비 집행액 (백만원)</h3>
             <canvas id="researchExpenseChart"></canvas>
+        </div>
+    </div>
+
+    <!-- 추가 통계 차트 -->
+    <h2 class="section-title">상세 통계</h2>
+    <div class="charts-grid">
+        <!-- 5. 저널 등급별 논문 수 (파이 차트) -->
+        <div class="chart-card">
+            <h3>저널 등급별 논문 분포</h3>
+            <canvas id="journalRankChart"></canvas>
+        </div>
+
+        <!-- 6. 학과별 논문 수 (막대 차트) -->
+        <div class="chart-card">
+            <h3>학과별 논문 수</h3>
+            <canvas id="deptPublicationChart"></canvas>
+        </div>
+
+        <!-- 7. 과정별 학생 수 (도넛 차트) -->
+        <div class="chart-card">
+            <h3>과정별 학생 분포</h3>
+            <canvas id="courseStudentChart"></canvas>
+        </div>
+
+        <!-- 8. 학과별 연구비 집행률 (막대 차트) -->
+        <div class="chart-card">
+            <h3>학과별 연구비 집행률 (%)</h3>
+            <canvas id="budgetExecutionChart"></canvas>
+        </div>
+    </div>
+
+    <!-- 테이블 섹션 -->
+    <h2 class="section-title">주요 성과</h2>
+    <div class="tables-grid">
+        <!-- Top Impact Factor 논문 -->
+        <div class="table-card">
+            <h3>높은 Impact Factor 논문 Top 5</h3>
+            {% if top_papers %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>순위</th>
+                        <th>논문 제목</th>
+                        <th>Impact Factor</th>
+                        <th>학술지</th>
+                        <th>저자</th>
+                        <th>발행연도</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for paper in top_papers %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td class="title-cell">{{ paper.title }}</td>
+                        <td class="impact-factor">{{ paper.impact_factor }}</td>
+                        <td>{{ paper.journal }}</td>
+                        <td>{{ paper.author }}</td>
+                        <td>{{ paper.year }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="no-data">데이터가 없습니다.</p>
+            {% endif %}
+        </div>
+
+        <!-- 단과대학별 종합 통계 -->
+        <div class="table-card">
+            <h3>단과대학별 종합 통계</h3>
+            {% if college_stats %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>단과대학</th>
+                        <th>학과 수</th>
+                        <th>재학생 수</th>
+                        <th>논문 수</th>
+                        <th>평균 취업률 (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for college, stats in college_stats.items %}
+                    <tr>
+                        <td class="college-name">{{ college }}</td>
+                        <td>{{ stats.departments }}</td>
+                        <td>{{ stats.students }}</td>
+                        <td>{{ stats.publications }}</td>
+                        <td class="employment-rate">{{ stats.avg_employment_rate }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="no-data">데이터가 없습니다.</p>
+            {% endif %}
         </div>
     </div>
     {% else %}
@@ -52,18 +150,41 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="{% static 'dashboards/js/charts.js' %}"></script>
 <script>
 // Django 템플릿에서 전달받은 데이터를 JavaScript 변수로 변환
 const employmentData = {{ employment_data|safe }};
 const publicationData = {{ publication_data|safe }};
 const studentData = {{ student_data|safe }};
 const researchExpenseData = {{ research_expense_data|safe }};
+const journalRankData = {{ journal_rank_data|safe }};
+const deptPublicationData = {{ dept_publication_data|safe }};
+const courseStudentData = {{ course_student_data|safe }};
+const budgetExecutionData = {{ budget_execution_data|safe }};
 const hasData = {{ has_data|yesno:"true,false" }};
 
-if (hasData) {
-    // Chart.js 초기화는 별도 JS 파일로 분리
+console.log('Dashboard data:', {
+    employmentData,
+    publicationData,
+    studentData,
+    researchExpenseData,
+    journalRankData,
+    deptPublicationData,
+    courseStudentData,
+    budgetExecutionData,
+    hasData
+});
+
+if (hasData && typeof initializeCharts === 'function') {
+    // Chart.js 초기화 (기본 4개 차트)
     initializeCharts(employmentData, publicationData, studentData, researchExpenseData);
+
+    // 추가 차트 초기화
+    if (typeof initializeAdditionalCharts === 'function') {
+        initializeAdditionalCharts(journalRankData, deptPublicationData, courseStudentData, budgetExecutionData);
+    }
+} else {
+    console.error('Chart initialization failed:', {hasData, initializeCharts: typeof initializeCharts});
 }
 </script>
-<script src="{% static 'dashboards/js/charts.js' %}"></script>
 {% endblock %}
