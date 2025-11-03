@@ -150,9 +150,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_DIRS = [
-    BASE_DIR / 'static',
-]
+# STATICFILES_DIRS는 앱별 static 폴더가 아닌 추가 정적 파일이 있을 때만 필요
+# 현재는 각 앱의 static 폴더를 자동으로 찾으므로 빈 리스트로 설정
+STATICFILES_DIRS = []
 
 # WhiteNoise storage configuration
 STORAGES = {
