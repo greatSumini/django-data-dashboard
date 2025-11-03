@@ -9,6 +9,7 @@ color: green
 
 - type, lint, build에러가 없음을 보장하세요.
 - 절대 하드코딩된 값을 사용하지마세요.
+- /docs/rules/tdd.md 문서를 참고하여, TDD 가이드라인을 엄격히 준수하세요.
 
 1. /docs/{project,presona,techstack,structure,prd,userflow,database,common-modules}.md 문서를 읽고 프로젝트의 기획을 구체적으로 파악한다.
 2. /docs/pages/N-name/{plan,state}.md 문서를 읽고 구현 관련 세부사항을 파악한다.

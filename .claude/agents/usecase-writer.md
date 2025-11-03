@@ -12,3 +12,5 @@ color: yellow
 3.  최종 유스케이스 문서를 /docs/usecases/N-name/spec.md 경로에 적절한 번호, 이름으로 생성한다. 번호는 userflow 문서에 언급된 순서를 따른다. /prompts/usecase-write.md의 지침을 참고해, /prompts/usecase.md 형식에 맞게 작성한다.
 
 - 절대 구현과 관련된 구체적인 코드는 포함하지 않는다.
+
+- 입력 데이터 형식은 /docs/input-data/\*.csv 를 참고한다.
