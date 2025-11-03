@@ -1,0 +1,67 @@
+/* 메인 대시보드 전용 스타일 */
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.dashboard-container h1 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* 차트 그리드 레이아웃 */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* 차트 카드 */
+.chart-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.chart-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    color: #555;
+    font-weight: 600;
+}
+
+.chart-card canvas {
+    max-height: 300px;
+}
+
+/* 빈 상태 UI */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-top: 40px;
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    color: #777;
+    margin: 10px 0;
+}
+
+.empty-state a {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+/* 반응형 디자인 (모바일) */
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}

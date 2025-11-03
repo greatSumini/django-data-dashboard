@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}데이터 업로드{% endblock %}
+
+{% block content %}
+<div class="upload-container">
+    <h1>데이터 업로드</h1>
+
+    <div class="upload-guide">
+        <h3>업로드 안내</h3>
+        <p>Ecount 시스템에서 추출한 엑셀 파일(.xlsx, .xls)을 업로드하여 대시보드 데이터를 업데이트할 수 있습니다.</p>
+        <p><strong>주의:</strong> 업로드 시 기존 데이터가 새로운 데이터로 완전히 교체됩니다.</p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" id="upload-form">
+        {% csrf_token %}
+
+        <!-- 데이터 유형 선택 -->
+        <div class="form-group">
+            <label for="data_type">데이터 유형 선택 *</label>
+            <select name="data_type" id="data_type" required>
+                <option value="">-- 데이터 유형을 선택하세요 --</option>
+                <option value="department_kpi">학과 KPI</option>
+                <option value="publication">논문 목록</option>
+                <option value="research_project">연구과제 데이터</option>
+                <option value="student">학생 명부</option>
+            </select>
+        </div>
+
+        <!-- 안내 메시지 (동적 표시) -->
+        <div class="data-type-info" id="data-type-info" style="display: none;">
+            <h4>필수 컬럼 정보</h4>
+            <div id="info-department_kpi" class="info-content" style="display: none;">
+                <p><strong>학과 KPI 파일에는 다음 컬럼이 필요합니다:</strong></p>
+                <ul>
+                    <li>평가년도</li>
+                    <li>단과대학</li>
+                    <li>학과</li>
+                    <li>졸업생 취업률 (%)</li>
+                    <li>전임교원 수 (명)</li>
+                    <li>초빙교원 수 (명)</li>
+                    <li>연간 기술이전 수입액 (억원)</li>
+                    <li>국제학술대회 개최 횟수</li>
+                </ul>
+            </div>
+            <div id="info-publication" class="info-content" style="display: none;">
+                <p><strong>논문 목록 파일에는 다음 컬럼이 필요합니다:</strong></p>
+                <ul>
+                    <li>논문ID</li>
+                    <li>게재일</li>
+                    <li>단과대학</li>
+                    <li>학과</li>
+                    <li>논문제목</li>
+                    <li>주저자</li>
+                    <li>참여저자</li>
+                    <li>학술지명</li>
+                    <li>저널등급</li>
+                    <li>Impact Factor</li>
+                    <li>과제연계여부</li>
+                </ul>
+            </div>
+            <div id="info-research_project" class="info-content" style="display: none;">
+                <p><strong>연구과제 데이터 파일에는 다음 컬럼이 필요합니다:</strong></p>
+                <ul>
+                    <li>집행ID</li>
+                    <li>과제번호</li>
+                    <li>과제명</li>
+                    <li>연구책임자</li>
+                    <li>소속학과</li>
+                    <li>지원기관</li>
+                    <li>총연구비</li>
+                    <li>집행일자</li>
+                    <li>집행항목</li>
+                    <li>집행금액</li>
+                    <li>상태</li>
+                </ul>
+            </div>
+            <div id="info-student" class="info-content" style="display: none;">
+                <p><strong>학생 명부 파일에는 다음 컬럼이 필요합니다:</strong></p>
+                <ul>
+                    <li>학번</li>
+                    <li>이름</li>
+                    <li>단과대학</li>
+                    <li>학과</li>
+                    <li>학년</li>
+                    <li>과정구분</li>
+                    <li>학적상태</li>
+                    <li>성별</li>
+                    <li>입학년도</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 파일 선택 -->
+        <div class="form-group">
+            <label for="file">파일 선택 *</label>
+            <input type="file" name="file" id="file" accept=".xlsx,.xls" required>
+            <small>허용 형식: .xlsx, .xls (최대 10MB)</small>
+        </div>
+
+        <!-- 업로드 버튼 -->
+        <div class="form-actions">
+            <button type="submit" id="upload-btn">업로드</button>
+            <span id="loading-indicator" style="display: none;">업로드 중...</span>
+        </div>
+    </form>
+</div>
+
+<style>
+.upload-container {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.upload-guide {
+    padding: 15px;
+    background-color: #f0f8ff;
+    border-left: 4px solid #0066cc;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group select,
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.form-group small {
+    display: block;
+    color: #666;
+    margin-top: 5px;
+}
+
+.data-type-info {
+    padding: 15px;
+    background-color: #fff8dc;
+    border: 1px solid #f0e68c;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.data-type-info h4 {
+    margin-top: 0;
+}
+
+.data-type-info ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.form-actions button {
+    padding: 12px 30px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.form-actions button:hover {
+    background-color: #0052a3;
+}
+
+.form-actions button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+#loading-indicator {
+    color: #0066cc;
+    font-weight: bold;
+}
+</style>
+
+<script>
+// 데이터 유형 선택 시 안내 메시지 표시
+document.getElementById('data_type').addEventListener('change', function() {
+    const selectedType = this.value;
+    const infoContainer = document.getElementById('data-type-info');
+    const allInfoContents = document.querySelectorAll('.info-content');
+
+    // 모든 안내 메시지 숨기기
+    allInfoContents.forEach(content => content.style.display = 'none');
+
+    if (selectedType) {
+        infoContainer.style.display = 'block';
+        const targetInfo = document.getElementById('info-' + selectedType);
+        if (targetInfo) {
+            targetInfo.style.display = 'block';
+        }
+    } else {
+        infoContainer.style.display = 'none';
+    }
+});
+
+// 폼 제출 시 로딩 표시
+document.getElementById('upload-form').addEventListener('submit', function() {
+    const uploadBtn = document.getElementById('upload-btn');
+    const loadingIndicator = document.getElementById('loading-indicator');
+
+    uploadBtn.disabled = true;
+    uploadBtn.textContent = '업로드 중...';
+    loadingIndicator.style.display = 'inline';
+});
+</script>
+{% endblock %}
