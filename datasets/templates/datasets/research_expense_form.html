@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}연구과제 집행 수정{% else %}연구과제 집행 생성{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h3>{% if object %}연구과제 집행 수정{% else %}연구과제 집행 생성{% endif %}</h3>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.execution_id.id_for_label }}" class="form-label">
+                            {{ form.execution_id.label }} <span class="text-danger">*</span>
+                        </label>
+                        {{ form.execution_id }}
+                        {% if form.execution_id.errors %}
+                        <div class="text-danger">{{ form.execution_id.errors }}</div>
+                        {% endif %}
+                        {% if object %}
+                        <small class="form-text text-muted">집행 ID는 수정할 수 없습니다.</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.project_number.id_for_label }}" class="form-label">
+                            {{ form.project_number.label }}
+                        </label>
+                        {{ form.project_number }}
+                        {% if form.project_number.errors %}
+                        <div class="text-danger">{{ form.project_number.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.project_name.id_for_label }}" class="form-label">
+                        {{ form.project_name.label }}
+                    </label>
+                    {{ form.project_name }}
+                    {% if form.project_name.errors %}
+                    <div class="text-danger">{{ form.project_name.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.research_director.id_for_label }}" class="form-label">
+                            {{ form.research_director.label }}
+                        </label>
+                        {{ form.research_director }}
+                        {% if form.research_director.errors %}
+                        <div class="text-danger">{{ form.research_director.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.department.id_for_label }}" class="form-label">
+                            {{ form.department.label }}
+                        </label>
+                        {{ form.department }}
+                        {% if form.department.errors %}
+                        <div class="text-danger">{{ form.department.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.funding_agency.id_for_label }}" class="form-label">
+                            {{ form.funding_agency.label }}
+                        </label>
+                        {{ form.funding_agency }}
+                        {% if form.funding_agency.errors %}
+                        <div class="text-danger">{{ form.funding_agency.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.total_research_fund.id_for_label }}" class="form-label">
+                            {{ form.total_research_fund.label }}
+                        </label>
+                        {{ form.total_research_fund }}
+                        {% if form.total_research_fund.errors %}
+                        <div class="text-danger">{{ form.total_research_fund.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">원 단위로 입력</small>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ form.execution_date.id_for_label }}" class="form-label">
+                            {{ form.execution_date.label }} <span class="text-danger">*</span>
+                        </label>
+                        {{ form.execution_date }}
+                        {% if form.execution_date.errors %}
+                        <div class="text-danger">{{ form.execution_date.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ form.expense_item.id_for_label }}" class="form-label">
+                            {{ form.expense_item.label }}
+                        </label>
+                        {{ form.expense_item }}
+                        {% if form.expense_item.errors %}
+                        <div class="text-danger">{{ form.expense_item.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ form.expense_amount.id_for_label }}" class="form-label">
+                            {{ form.expense_amount.label }}
+                        </label>
+                        {{ form.expense_amount }}
+                        {% if form.expense_amount.errors %}
+                        <div class="text-danger">{{ form.expense_amount.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">원 단위로 입력</small>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.status.id_for_label }}" class="form-label">
+                        {{ form.status.label }}
+                    </label>
+                    {{ form.status }}
+                    {% if form.status.errors %}
+                    <div class="text-danger">{{ form.status.errors }}</div>
+                    {% endif %}
+                </div>
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">저장</button>
+                    <a href="{% url 'datasets:research_expense_list' %}" class="btn btn-secondary">취소</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}학과 KPI 수정{% else %}학과 KPI 생성{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h3>{% if object %}학과 KPI 수정{% else %}학과 KPI 생성{% endif %}</h3>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.evaluation_year.id_for_label }}" class="form-label">
+                            {{ form.evaluation_year.label }} <span class="text-danger">*</span>
+                        </label>
+                        {{ form.evaluation_year }}
+                        {% if form.evaluation_year.errors %}
+                        <div class="text-danger">{{ form.evaluation_year.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.college.id_for_label }}" class="form-label">
+                            {{ form.college.label }} <span class="text-danger">*</span>
+                        </label>
+                        {{ form.college }}
+                        {% if form.college.errors %}
+                        <div class="text-danger">{{ form.college.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.department.id_for_label }}" class="form-label">
+                        {{ form.department.label }} <span class="text-danger">*</span>
+                    </label>
+                    {{ form.department }}
+                    {% if form.department.errors %}
+                    <div class="text-danger">{{ form.department.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.employment_rate.id_for_label }}" class="form-label">
+                            {{ form.employment_rate.label }}
+                        </label>
+                        {{ form.employment_rate }}
+                        {% if form.employment_rate.errors %}
+                        <div class="text-danger">{{ form.employment_rate.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label for="{{ form.full_time_faculty.id_for_label }}" class="form-label">
+                            {{ form.full_time_faculty.label }}
+                        </label>
+                        {{ form.full_time_faculty }}
+                        {% if form.full_time_faculty.errors %}
+                        <div class="text-danger">{{ form.full_time_faculty.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label for="{{ form.visiting_faculty.id_for_label }}" class="form-label">
+                            {{ form.visiting_faculty.label }}
+                        </label>
+                        {{ form.visiting_faculty }}
+                        {% if form.visiting_faculty.errors %}
+                        <div class="text-danger">{{ form.visiting_faculty.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.tech_transfer_income.id_for_label }}" class="form-label">
+                            {{ form.tech_transfer_income.label }}
+                        </label>
+                        {{ form.tech_transfer_income }}
+                        {% if form.tech_transfer_income.errors %}
+                        <div class="text-danger">{{ form.tech_transfer_income.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.conference_count.id_for_label }}" class="form-label">
+                            {{ form.conference_count.label }}
+                        </label>
+                        {{ form.conference_count }}
+                        {% if form.conference_count.errors %}
+                        <div class="text-danger">{{ form.conference_count.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">저장</button>
+                    <a href="{% url 'datasets:department_kpi_list' %}" class="btn btn-secondary">취소</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

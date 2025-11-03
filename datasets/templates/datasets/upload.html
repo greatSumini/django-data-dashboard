@@ -8,7 +8,8 @@
 
     <div class="upload-guide">
         <h3>업로드 안내</h3>
-        <p>Ecount 시스템에서 추출한 엑셀 파일(.xlsx, .xls)을 업로드하여 대시보드 데이터를 업데이트할 수 있습니다.</p>
+        <p>Ecount 시스템에서 추출한 파일을 업로드하여 대시보드 데이터를 업데이트할 수 있습니다.</p>
+        <p><strong>지원 형식:</strong> Excel (.xlsx, .xls) 또는 CSV (.csv)</p>
         <p><strong>주의:</strong> 업로드 시 기존 데이터가 새로운 데이터로 완전히 교체됩니다.</p>
     </div>
 
@@ -94,8 +95,8 @@
         <!-- 파일 선택 -->
         <div class="form-group">
             <label for="file">파일 선택 *</label>
-            <input type="file" name="file" id="file" accept=".xlsx,.xls" required>
-            <small>허용 형식: .xlsx, .xls (최대 10MB)</small>
+            <input type="file" name="file" id="file" accept=".xlsx,.xls,.csv" required>
+            <small>허용 형식: .xlsx, .xls, .csv (최대 10MB)</small>
         </div>
 
         <!-- 업로드 버튼 -->

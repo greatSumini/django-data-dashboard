@@ -1,7 +1,59 @@
-from typing import List, Any
+from typing import List, Any, Optional
 from django.db import models
 import pandas as pd
+import math
 
+
+# ========================================
+# 순수 함수들 (Pure Functions)
+# ========================================
+
+def normalize_empty_value(value: Any) -> Optional[Any]:
+    """
+    빈 값을 None으로 정규화 (순수 함수)
+
+    빈 문자열, NaN, None을 모두 None으로 변환
+    Decimal 필드 등에서 에러를 방지
+
+    Args:
+        value: 정규화할 값
+
+    Returns:
+        None 또는 원래 값
+    """
+    # None은 그대로 반환
+    if value is None:
+        return None
+
+    # 빈 문자열을 None으로 변환
+    if isinstance(value, str) and value.strip() == '':
+        return None
+
+    # NaN을 None으로 변환 (float NaN 체크)
+    if isinstance(value, float) and math.isnan(value):
+        return None
+
+    return value
+
+
+def convert_boolean_string(value: Any) -> Any:
+    """
+    Y/N 문자열을 Boolean으로 변환 (순수 함수)
+
+    Args:
+        value: 변환할 값
+
+    Returns:
+        Boolean 또는 원래 값
+    """
+    if isinstance(value, str) and value.upper() in ['Y', 'N']:
+        return value.upper() == 'Y'
+    return value
+
+
+# ========================================
+# 기존 클래스
+# ========================================
 
 class DataConverter:
     """
@@ -37,9 +89,10 @@ class DataConverter:
                 for csv_col, model_field in column_mapping.items():
                     if csv_col in row:
                         value = row[csv_col]
-                        # Y/N을 Boolean으로 변환 (과제연계여부 등)
-                        if isinstance(value, str) and value.upper() in ['Y', 'N']:
-                            value = value.upper() == 'Y'
+                        # 순수 함수 사용: 빈 값 정규화
+                        value = normalize_empty_value(value)
+                        # 순수 함수 사용: Y/N을 Boolean으로 변환
+                        value = convert_boolean_string(value)
                         field_values[model_field] = value
 
                 instance = model_class(**field_values)
